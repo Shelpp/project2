@@ -433,7 +433,7 @@ form{display:grid;gap:12px}
       </div>
       <form id="form" novalidate>
         <input class="f" name="name" placeholder="Ваше имя" autocomplete="name" required>
-        <input class="f" name="phone" type="tel" placeholder="Телефон" autocomplete="tel" required>
+        <input class="f" name="phone" type="tel" inputmode="tel" maxlength="18" placeholder="Телефон" autocomplete="tel" required>
         <input class="f" name="email" type="email" placeholder="E-mail" autocomplete="email" required>
         <textarea class="f" name="comment" rows="4" placeholder="Ваш комментарий"></textarea>
         <label class="ck"><input type="checkbox" name="agree" required><span>Отправляя заявку, я даю согласие на <a href="#contacts">обработку своих персональных данных</a>.</span></label>
@@ -595,9 +595,17 @@ Array.prototype.forEach.call(menu.querySelectorAll('a'),function(a){a.addEventLi
 
 /* форма */
 var fm=$('#form'),msg=$('#msg'),btn=$('#send');
+var phoneEl=fm.elements.phone;
+phoneEl.addEventListener('input',function(){phoneEl.value=phoneEl.value.replace(/[^\d+\-() ]/g,'')});
 fm.addEventListener('submit',function(e){
   e.preventDefault();var bad=false;
-  ['name','phone','email'].forEach(function(n){var el=fm.elements[n],v=el.value.trim();var ok=v&&(n!=='email'||/^\S+@\S+\.\S+$/.test(v));el.classList.toggle('bad',!ok);if(!ok)bad=true});
+  ['name','phone','email'].forEach(function(n){
+    var el=fm.elements[n],v=el.value.trim(),ok;
+    if(n==='phone'){var dg=v.replace(/\D/g,'');ok=/^\+?[\d\s\-()]+$/.test(v)&&dg.length>=10&&dg.length<=15}
+    else if(n==='email'){ok=/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v)}
+    else{ok=v.length>=2}
+    el.classList.toggle('bad',!ok);if(!ok)bad=true;
+  });
   if(!fm.elements.agree.checked||!fm.elements.human.checked)bad=true;
   if(bad){msg.className='msg er';msg.textContent='Заполните имя, телефон и e-mail и отметьте оба чекбокса.';return}
   btn.disabled=true;btn.textContent='Отправляем…';msg.textContent='';
