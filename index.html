@@ -452,7 +452,7 @@ form{display:grid;gap:12px}
 <script>
 (function(){
 'use strict';
-var ENDPOINT='https://jsonplaceholder.typicode.com/posts'; // замените на адрес вашего сервиса форм
+var ENDPOINT='https://formcarry.com/s/BogOyhwUBk1'; // Formcarry: заявки приходят на почту из настроек формы
 var $=function(s,r){return (r||document).querySelector(s)};
 
 /* пиксельная «D» — фирменный знак */
@@ -609,7 +609,7 @@ fm.addEventListener('submit',function(e){
   if(!fm.elements.agree.checked||!fm.elements.human.checked)bad=true;
   if(bad){msg.className='msg er';msg.textContent='Заполните имя, телефон и e-mail и отметьте оба чекбокса.';return}
   btn.disabled=true;btn.textContent='Отправляем…';msg.textContent='';
-  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:fm.elements.name.value,phone:fm.elements.phone.value,email:fm.elements.email.value,comment:fm.elements.comment.value})})
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:fm.elements.name.value,phone:fm.elements.phone.value,email:fm.elements.email.value,comment:fm.elements.comment.value})})
   .then(function(r){if(!r.ok)throw 0;return r.json()})
   .then(function(){fm.reset();msg.className='msg ok';msg.textContent='Заявка отправлена. Менеджер свяжется с вами.'})
   .catch(function(){msg.className='msg er';msg.textContent='Заявка не отправилась. Проверьте интернет и попробуйте ещё раз.'})
